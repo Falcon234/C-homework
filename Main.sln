@@ -1,0 +1,153 @@
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+class Processor {
+private:
+    string name;
+    int cores;
+    int price;
+
+public:
+    Processor() {
+        name = "NoName";
+        cores = 0;
+        price = 0;
+    }
+
+    Processor(string name, int cores, int price) {
+        this->name = name;
+        this->cores = cores;
+        this->price = price;
+    }
+
+    void setName(string name) { this->name = name; }
+    void setCores(int cores) { this->cores = cores; }
+    void setPrice(int price) { this->price = price; }
+
+    string getName() { return name; }
+    int getCores() { return cores; }
+    int getPrice() { return price; }
+
+    void print() {
+        cout << "CPU: " << name << ", cores: " << cores << ", price: " << price << endl;
+    }
+};
+
+class VideoCard {
+private:
+    string name;
+    int memory;
+    int price;
+
+public:
+    VideoCard() {
+        name = "NoName";
+        memory = 0;
+        price = 0;
+    }
+
+    VideoCard(string name, int memory, int price) {
+        this->name = name;
+        this->memory = memory;
+        this->price = price;
+    }
+
+    void setName(string name) { this->name = name; }
+    void setMemory(int memory) { this->memory = memory; }
+    void setPrice(int price) { this->price = price; }
+
+    string getName() { return name; }
+    int getMemory() { return memory; }
+    int getPrice() { return price; }
+
+    void print() {
+        cout << "GPU: " << name << ", memory: " << memory << " GB, price: " << price << endl;
+    }
+};
+
+class Ram {
+private:
+    int size;
+    int speed;
+    int price;
+
+public:
+    Ram() {
+        size = 0;
+        speed = 0;
+        price = 0;
+    }
+
+    Ram(int size, int speed, int price) {
+        this->size = size;
+        this->speed = speed;
+        this->price = price;
+    }
+
+    void setSize(int size) { this->size = size; }
+    void setSpeed(int speed) { this->speed = speed; }
+    void setPrice(int price) { this->price = price; }
+
+    int getSize() { return size; }
+    int getSpeed() { return speed; }
+    int getPrice() { return price; }
+
+    void print() {
+        cout << "RAM: " << size << " GB, " << speed << " MHz, price: " << price << endl;
+    }
+};
+
+class SystemUnit {
+private:
+    string name;
+    Processor cpu;
+    VideoCard gpu;
+    Ram ram;
+
+public:
+    SystemUnit() {
+        name = "PC";
+    }
+
+    SystemUnit(string name, Processor cpu, VideoCard gpu, Ram ram) {
+        this->name = name;
+        this->cpu = cpu;
+        this->gpu = gpu;
+        this->ram = ram;
+    }
+
+    void setName(string name) { this->name = name; }
+    void setCpu(Processor cpu) { this->cpu = cpu; }
+    void setGpu(VideoCard gpu) { this->gpu = gpu; }
+    void setRam(Ram ram) { this->ram = ram; }
+
+    string getName() { return name; }
+    Processor getCpu() { return cpu; }
+    VideoCard getGpu() { return gpu; }
+    Ram getRam() { return ram; }
+
+    int getTotalPrice() {
+        return cpu.getPrice() + gpu.getPrice() + ram.getPrice();
+    }
+
+    void print() {
+        cout << "System Unit: " << name << endl;
+        cpu.print();
+        gpu.print();
+        ram.print();
+        cout << "Total price: " << getTotalPrice() << endl;
+    }
+};
+
+int main() {
+    Processor cpu("Ryzen 5 5600", 6, 5000);
+    VideoCard gpu("GTX 1660 Super", 6, 7000);
+    Ram ram(16, 3200, 2000);
+
+    SystemUnit pc("MyPC", cpu, gpu, ram);
+    pc.print();
+
+    return 0;
+}
